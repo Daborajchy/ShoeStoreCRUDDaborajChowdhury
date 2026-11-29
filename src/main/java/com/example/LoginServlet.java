@@ -20,8 +20,9 @@ public class LoginServlet extends HttpServlet {
         String pass = request.getParameter("password");
 
         // Simple hardcoded auth - replace with DB/LDAP/etc. later
-        if ("admin".equals(user) && "password".equals(pass)) {
+        if (System.getenv("SHOESTORE_PASSWORD") != null && !System.getenv("SHOESTORE_PASSWORD").isBlank() && "admin".equals(user) && System.getenv("SHOESTORE_PASSWORD").equals(pass)) {
             HttpSession session = request.getSession();
+            request.changeSessionId();
             session.setAttribute("user", user);
             response.sendRedirect("index.jsp");
         } else {

@@ -11,7 +11,7 @@ import java.text.DecimalFormat;
 @WebServlet("/calculateDiscount")
 public class DiscountServlet extends HttpServlet {
     private static final double UNIT_PRICE = 80.00;
-    private static final DecimalFormat df = new DecimalFormat("0.00");
+    
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -22,10 +22,12 @@ public class DiscountServlet extends HttpServlet {
             quantity = Integer.parseInt(request.getParameter("quantity"));
         } catch (NumberFormatException e) {
             // Handle invalid input
-            response.sendRedirect("order.jsp?error=invalidQuantity");
+            response.sendError(400, "Invalid quantity");
             return;
         }
 
+        if (quantity <= 0) { response.sendError(400, "Quantity must be positive"); return; }
+        DecimalFormat df = new DecimalFormat("0.00");
         double originalPrice = UNIT_PRICE * quantity;
         double discountPercent = 0.0;
         double totalPrice = originalPrice;

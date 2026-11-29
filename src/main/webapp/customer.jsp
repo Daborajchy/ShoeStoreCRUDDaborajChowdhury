@@ -13,15 +13,13 @@
         <th>ID</th>
         <th>First Name</th>
         <th>Last Name</th>
-        <th>Favorite Meal</th>
     </tr>
 
     <c:forEach var="cust" items="${customers}">
         <tr>
-            <td>${cust.ID}</td>
-            <td>${cust.firstName}</td>
-            <td>${cust.lastName}</td>
-            <td>${cust.favoriteMeal}</td>
+            <td><c:out value="${cust.ID}"/></td>
+            <td><c:out value="${cust.firstName}"/></td>
+            <td><c:out value="${cust.lastName}"/></td>
         </tr>
     </c:forEach>
 </table>
@@ -36,10 +34,6 @@
 
     <label>Last Name:
         <input type="text" name="lastName" />
-    </label><br/><br/>
-
-    <label>Favorite Meal:
-        <input type="text" name="favoriteMeal" />
     </label><br/><br/>
 
     <input type="submit" value="Save Customer" />

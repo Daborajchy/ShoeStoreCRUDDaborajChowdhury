@@ -20,12 +20,12 @@
 
     <c:forEach var="prod" items="${products}">
         <tr>
-            <td>${prod.ID}</td>
-            <td>${prod.name}</td>
-            <td>${prod.description}</td>
-            <td>${prod.color}</td>
-            <td>${prod.size}</td>
-            <td>${prod.price}</td>
+            <td><c:out value="${prod.ID}"/></td>
+            <td><c:out value="${prod.name}"/></td>
+            <td><c:out value="${prod.description}"/></td>
+            <td><c:out value="${prod.color}"/></td>
+            <td><c:out value="${prod.size}"/></td>
+            <td><c:out value="${prod.price}"/></td>
         </tr>
     </c:forEach>
 </table>

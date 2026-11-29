@@ -16,7 +16,9 @@
 <p>You are now logged in.</p>
 
 <a href="sneaker.jsp">Order Sneakers</a>
-<a href="logout">Logout</a>
+<a href="customers">Customers</a>
+<a href="products">Products</a>
+<form action="logout" method="post"><button>Logout</button></form>
 
 </body>
 </html>
