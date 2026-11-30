@@ -4,10 +4,7 @@
  * and open the template in the editor.
  */
 package entity;
-/**
- *
- * @author Gokhan
- */
+
 public class Customer 
 {
     private int ID;
