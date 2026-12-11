@@ -4,8 +4,7 @@ import org.flywaydb.core.Flyway;
 public final class DB {
     private static final String URL = System.getProperty(
             "shoestore.db",
-            "jdbc:derby:C:/Users/joeoa/IdeaProjects/main/javaWebShoeStore/shoestoredb-v2;create=true"
-    );    private DB() {
+            "jdbc:derby:C:/Users/dabor/IdeaProjects/javaWebShoeStore/shoestoredb-crud;create=true"    );    private DB() {
         Flyway flyway = new Flyway();
         flyway.setDataSource(URL, null, null);
         flyway.setLocations("db/migrations");
