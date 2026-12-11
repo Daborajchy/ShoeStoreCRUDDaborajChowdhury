@@ -8,10 +8,10 @@ public class Products {
     private double size;
     private double price;
 
-    public Products(String description, int id, String name, String color, double size, double price) {
-        this.description = description;
+    public Products(int id, String name, String description, String color, double size, double price) {
         this.id = id;
         this.name = name;
+        this.description = description;
         this.color = color;
         this.size = size;
         this.price = price;
@@ -33,20 +33,12 @@ public class Products {
         this.name = name;
     }
 
-    public double getPrice() {
-        return price;
+    public String getDescription() {
+        return description;
     }
 
-    public void setPrice(double price) {
-        this.price = price;
-    }
-
-    public double getSize() {
-        return size;
-    }
-
-    public void setSize(double size) {
-        this.size = size;
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     public String getColor() {
@@ -57,23 +49,25 @@ public class Products {
         this.color = color;
     }
 
-    public String getDescription() {
-        return description;
+    public double getSize() {
+        return size;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
+    public void setSize(double size) {
+        this.size = size;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+
+    public void setPrice(double price) {
+        this.price = price;
     }
 
     @Override
     public String toString() {
-        return "Products{" +
-                "id=" + id +
-                ", name='" + name + '\'' +
-                ", description='" + description + '\'' +
-                ", color='" + color + '\'' +
-                ", size=" + size +
-                ", price=" + price +
-                '}';
+        return "Products{id=" + id + ", name='" + name + "', description='" + description
+                + "', color='" + color + "', size=" + size + ", price=" + price + "}";
     }
 }
